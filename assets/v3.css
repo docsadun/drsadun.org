@@ -630,3 +630,4 @@ html:has(.lightbox[open]){overflow:hidden}
 .form .for-who label{display:inline-flex;align-items:center;gap:8px;margin:0;min-height:44px;padding:0 16px;border:1px solid var(--border);border-radius:999px;background:var(--bg);font-weight:600;cursor:pointer}
 .form .for-who input{display:inline-block;accent-color:var(--accent);width:18px;height:18px;margin:0;min-height:0;padding:0;box-shadow:none}
 .for-who label:has(input:checked){border-color:var(--accent);background:var(--tint)}
+@media (min-width:901px){.hero-in{align-items:end}.hero-meta .hm-urgent,.hero-card{min-height:128px;box-sizing:border-box}.hero-card{margin-top:24px}}
