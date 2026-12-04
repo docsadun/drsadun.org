@@ -649,3 +649,4 @@ html:has(.lightbox[open]){overflow:hidden}
 .marks .uees-f,.facts .uees-addr,.hero-meta .uees-meta{margin-left:0}
 .sec h2 .uees-h2{margin-left:.15em}
 .hero-who .uees-who{height:1.12em;vertical-align:-.4em;margin:0 -.04em 0 .04em}
+.uees-inl{height:1.12em;vertical-align:-.4em;margin:0 -.04em 0 .04em}
