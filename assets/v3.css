@@ -641,3 +641,4 @@ html:has(.lightbox[open]){overflow:hidden}
 .marks .uees-f{margin-left:-.45em}
 @media (prefers-color-scheme:dark){.uees{background:#000}}
 .hero-meta .uees-w{padding:.12em .2em;margin-right:.08em}
+.facts .uees-addr{display:block;height:2.2em;margin:2px 0 4px -.45em}
