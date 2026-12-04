@@ -645,3 +645,6 @@ html:has(.lightbox[open]){overflow:hidden}
 .hero-meta .uees-meta{display:block;height:2.1em;padding:.25em .4em;margin:0 0 4px -.4em}
 .sec h2 .uees-h2{height:1.05em;padding:.12em .22em;margin-top:-.08em}
 .hero-cap .uees,.hero-cap .uees-f{background:transparent;padding:0}
+.uees,.uees-f,.uees-w{background:transparent!important;padding:0!important;border-radius:0}
+.marks .uees-f,.facts .uees-addr,.hero-meta .uees-meta{margin-left:0}
+.sec h2 .uees-h2{margin-left:.15em}
