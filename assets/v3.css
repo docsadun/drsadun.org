@@ -34,8 +34,8 @@
   --brand-ig:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);
   --brand-fb:#1877F2;
   --brand-in:#0A66C2;
-  --pin:#EA4335;
-  --clock:#FBBC04;
+  --pin:var(--accent);
+  --clock:var(--accent);
 
   /* tokens semánticos: tema claro */
   --bg:var(--white);--surface:var(--card);--tint:var(--ice);--tint-2:var(--ice-2);
