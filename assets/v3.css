@@ -631,3 +631,13 @@ html:has(.lightbox[open]){overflow:hidden}
 .form .for-who input{display:inline-block;accent-color:var(--accent);width:18px;height:18px;margin:0;min-height:0;padding:0;box-shadow:none}
 .for-who label:has(input:checked){border-color:var(--accent);background:var(--tint)}
 @media (min-width:901px){.hero-in{align-items:end}.hero-meta .hm-urgent,.hero-card{min-height:128px;box-sizing:border-box}.hero-card{margin-top:24px}}
+
+.uees{display:inline-block;vertical-align:middle;width:auto;background:#fff;border-radius:6px;box-sizing:content-box}
+.uees-w{height:.74em;padding:.16em .3em;margin-top:-.12em}
+.uees-f{height:2.4em;padding:.3em .45em}
+.hero-meta .uees-w{height:.9em}
+.hero-cap .cap-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.hero-cap .uees-f{height:2.1em}
+.marks .uees-f{margin-left:-.45em}
+@media (prefers-color-scheme:dark){.uees{background:#000}}
+.hero-meta .uees-w{padding:.12em .2em;margin-right:.08em}
