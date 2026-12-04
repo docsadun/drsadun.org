@@ -632,30 +632,19 @@ html:has(.lightbox[open]){overflow:hidden}
 .for-who label:has(input:checked){border-color:var(--accent);background:var(--tint)}
 @media (min-width:901px){.hero-in{align-items:end}.hero-meta .hm-urgent,.hero-card{min-height:128px;box-sizing:border-box}.hero-card{margin-top:24px}}
 
-.uees{display:inline-block;vertical-align:middle;width:auto;background:#fff;border-radius:6px;box-sizing:content-box}
-.uees-w{height:.74em;padding:.16em .3em;margin-top:-.12em}
-.uees-f{height:2.4em;padding:.3em .45em}
-.hero-meta .uees-w{height:.9em}
+/* Logo UEESCLINIC: una imagen, transparente sobre fondo claro; recuadro blanco sobre fondo azul u oscuro */
+.uees{display:inline-block;width:auto;height:2.4em;vertical-align:middle;box-sizing:content-box}
+.uees-plate{padding:.28em .45em;border-radius:6px;background:#fff}
+@media (prefers-color-scheme:dark){.uees{padding:.28em .45em;border-radius:6px;background:#fff}}
+.uees-inl,.uees-who{height:1.12em;vertical-align:-.4em;margin:0 .04em}
+@media (prefers-color-scheme:dark){.uees-inl,.uees-who{padding:.06em .2em;border-radius:3px;vertical-align:-.46em}}
+.uees-meta,.uees-addr{display:block;height:2.1em;margin:0 0 6px}
+.uees-h2{height:1.05em;margin:-.08em 0 0 .15em}
 .hero-cap .cap-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.hero-cap .uees-f{height:2.1em}
-.marks .uees-f{margin-left:-.45em}
-@media (prefers-color-scheme:dark){.uees{background:#000}}
-.hero-meta .uees-w{padding:.12em .2em;margin-right:.08em}
-.facts .uees-addr{display:block;height:2.2em;margin:2px 0 4px -.45em}
-.hero-meta .uees-meta{display:block;height:2.1em;padding:.25em .4em;margin:0 0 4px -.4em}
-.sec h2 .uees-h2{height:1.05em;padding:.12em .22em;margin-top:-.08em}
-.hero-cap .uees,.hero-cap .uees-f{background:transparent;padding:0}
-.uees,.uees-f,.uees-w{background:transparent!important;padding:0!important;border-radius:0}
-.marks .uees-f,.facts .uees-addr,.hero-meta .uees-meta{margin-left:0}
-.sec h2 .uees-h2{margin-left:.15em}
-.hero-who .uees-who{height:1.12em;vertical-align:-.4em;margin:0 -.04em 0 .04em}
-.uees-inl{height:1.12em;vertical-align:-.4em;margin:0 -.04em 0 .04em}
-.foot-addr .uees-foot{display:block;height:2.4em;margin:0 0 6px}
-.foot-addr .fa-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:2px}
-.foot-addr .fa-row .uees-foot{margin:0}
+.hero-cap .uees{height:2.1em;padding:.22em .4em}
 .fa-wrap{display:inline-grid;justify-items:start;margin-top:16px}
-.fa-wrap .uees-foot{display:block;justify-self:center;height:2.4em;margin:0 0 8px}
+.fa-wrap .uees-foot{display:block;justify-self:center;margin:0 0 8px}
 .fa-wrap .foot-addr{margin-top:0}
-.foot-bot .fb-uees{display:flex;align-items:center;gap:10px}
-.foot-bot .fb-uees .uees-f{height:2.2em}
 .foot-bot{align-items:center}
+.foot-bot .fb-uees{display:flex;align-items:center;gap:10px}
+.foot-bot .uees{height:2em;padding:.22em .4em}
