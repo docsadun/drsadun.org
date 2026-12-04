@@ -656,3 +656,6 @@ html:has(.lightbox[open]){overflow:hidden}
 .fa-wrap{display:inline-grid;justify-items:start;margin-top:16px}
 .fa-wrap .uees-foot{display:block;justify-self:center;height:2.4em;margin:0 0 8px}
 .fa-wrap .foot-addr{margin-top:0}
+.foot-bot .fb-uees{display:flex;align-items:center;gap:10px}
+.foot-bot .fb-uees .uees-f{height:2.2em}
+.foot-bot{align-items:center}
