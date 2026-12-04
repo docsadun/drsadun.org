@@ -644,3 +644,4 @@ html:has(.lightbox[open]){overflow:hidden}
 .facts .uees-addr{display:block;height:2.2em;margin:2px 0 4px -.45em}
 .hero-meta .uees-meta{display:block;height:2.1em;padding:.25em .4em;margin:0 0 4px -.4em}
 .sec h2 .uees-h2{height:1.05em;padding:.12em .22em;margin-top:-.08em}
+.hero-cap .uees,.hero-cap .uees-f{background:transparent;padding:0}
