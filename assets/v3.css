@@ -219,8 +219,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .vid-btn:active{transform:scale(.94)}
 .vid-btn:hover{background:rgba(12,31,74,.92)}
 @media (max-width:900px){
-  .hero-in{grid-template-columns:1fr}
-  .hero-vis{order:-1}
+  .hero-in{grid-template-columns:1fr;row-gap:0}
+  .hero-t{display:contents}
+  .hero-vis{order:1;margin-top:28px}
+  .hero-meta{order:2}
   .hero-frame{aspect-ratio:16/11}
   .hero-card{margin:12px 0 0}
   .hero-cap{display:none}
