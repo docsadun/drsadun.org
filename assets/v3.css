@@ -651,3 +651,5 @@ html:has(.lightbox[open]){overflow:hidden}
 .hero-who .uees-who{height:1.12em;vertical-align:-.4em;margin:0 -.04em 0 .04em}
 .uees-inl{height:1.12em;vertical-align:-.4em;margin:0 -.04em 0 .04em}
 .foot-addr .uees-foot{display:block;height:2.4em;margin:0 0 6px}
+.foot-addr .fa-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:2px}
+.foot-addr .fa-row .uees-foot{margin:0}
