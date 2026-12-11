@@ -671,3 +671,4 @@ li::marker{color:var(--accent)}
 .proc-t ol{margin:0;padding-left:1.3em;display:grid;gap:8px;color:var(--text)}
 .proc-t b{color:var(--fg)}
 @media (max-width:760px){.proc{grid-template-columns:1fr}.proc-v{max-width:360px;justify-self:center;width:100%}}
+.ph-place{margin-top:14px;font-size:.9375rem;color:var(--muted)}
