@@ -277,7 +277,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .zone p{margin-top:4px}
 }
 
-/* banda oscura: artroscopía */
+/* banda oscura: artroscopia */
 .band-dark{background:var(--navy);color:var(--on-dark)}
 .inside-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
 .scope{position:relative;margin:0;overflow:hidden;border-radius:var(--r-xl);background:var(--black);aspect-ratio:480/848;max-height:620px;justify-self:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
