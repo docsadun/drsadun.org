@@ -1,6 +1,8 @@
 (function(){
   var EN=document.documentElement.lang==='en';
-  var red=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),red=rmq.matches;
+  /* si la persona activa "reducir movimiento" con la página abierta, los videos se detienen y muestran sus controles */
+  if(rmq.addEventListener)rmq.addEventListener('change',function(e){red=e.matches;if(red)document.querySelectorAll('video.lazy-v').forEach(function(v){v.pause();v.controls=true})});
 
   /* menú de especialidades */
   var trig=document.querySelector('.nav-trigger'),mega=document.getElementById('mega');
@@ -116,7 +118,9 @@
     if(gate&&'IntersectionObserver' in window){new IntersectionObserver(function(es){gateIn=es[es.length-1].isIntersecting;upd()}).observe(gate)}else{gateIn=false}
     if('IntersectionObserver' in window){var ho=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)inHide.add(e.target);else inHide.delete(e.target)});upd()});hide.forEach(function(h){ho.observe(h)})}
     upd();
-    var wf=document.querySelector('.wa-float'),mini=function(){wf&&wf.classList.toggle('mini',window.scrollY>window.innerHeight*.5)};mini();window.addEventListener('scroll',mini,{passive:true});
+    var wf=document.querySelector('.wa-float');
+    /* el botón flotante se achica pasada media pantalla; un marcador invisible evita escuchar cada desplazamiento */
+    if(wf){if('IntersectionObserver' in window){var sn=document.createElement('div');sn.setAttribute('aria-hidden','true');sn.className='wf-sentinel';document.body.appendChild(sn);new IntersectionObserver(function(es){wf.classList.toggle('mini',!es[es.length-1].isIntersecting)}).observe(sn)}else{var mini=function(){wf.classList.toggle('mini',window.scrollY>window.innerHeight*.5)};mini();window.addEventListener('scroll',mini,{passive:true})}}
   }
 
   /* índice lateral: marca la sección que se está leyendo */
