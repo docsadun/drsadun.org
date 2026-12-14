@@ -31,7 +31,9 @@
   var lp=document.querySelectorAll('video[data-poster]');
   if('IntersectionObserver' in window){var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){poster(e.target);po.unobserve(e.target)}})},{rootMargin:'600px'});lp.forEach(function(v){po.observe(v)})}else{lp.forEach(poster)}
   function wake(v){poster(v);if(v.dataset.src){v.src=v.dataset.src;v.removeAttribute('data-src');if(red){v.controls=true}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
-  function startVideos(){if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){wake(e.target);vo.unobserve(e.target)}})},{rootMargin:'200px'});lv.forEach(function(v){vo.observe(v)})}else{lv.forEach(wake)}}
+  function startVideos(){if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){wake(e.target);vo.unobserve(e.target)}})},{rootMargin:'200px'});lv.forEach(function(v){if(!skip(v))vo.observe(v)})}else{lv.forEach(function(v){if(!skip(v))wake(v)})}}
+  /* en el teléfono el video de portada no se descarga solo: queda la foto y el botón para reproducirlo */
+  function skip(v){return !!v.closest('.hero-frame')&&window.matchMedia('(max-width:900px)').matches}
   /* los videos empiezan a cargar cuando la página ya se mostró; la imagen fija los cubre mientras tanto */
   if(lite||red){}else if(document.readyState==='complete'){setTimeout(startVideos,300)}else{window.addEventListener('load',function(){setTimeout(startVideos,300)})}
   var NS='http://www.w3.org/2000/svg',PAUSE='M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',PLAY='M8 5.5v13l11-6.5z';
@@ -65,7 +67,7 @@
   /* fotos ampliadas */
   var lb=document.getElementById('lightbox');
   if(lb){
-    var lbi=lb.querySelector('img'),last=null;
+    var lbi=document.createElement('img'),last=null;lbi.alt='';lb.appendChild(lbi);
     document.querySelectorAll('.shot img').forEach(function(img){
       var f=img.closest('figure'),cap=f.querySelector('figcaption'),txt=cap?cap.textContent:img.alt;
       var o=document.createElement('button');o.type='button';o.className='shot-open';o.setAttribute('aria-label',(EN?'Enlarge photo: ':'Ampliar foto: ')+txt);f.appendChild(o);

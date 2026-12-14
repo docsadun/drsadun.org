@@ -1,4 +1,4 @@
-Contact: mailto:docsadun@gmail.com
+Contact: https://wa.me/593980784857
 Expires: 2027-11-10T23:59:59-05:00
 Preferred-Languages: es, en
 Canonical: https://drsadun.org/.well-known/security.txt
