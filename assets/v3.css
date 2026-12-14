@@ -679,3 +679,4 @@ li::marker{color:var(--accent)}
 @media (prefers-color-scheme:dark){:root{--field-border:#5E749E}}
 @media (forced-colors:active){.tabs button{border:2px solid transparent}.tabs button[aria-selected="true"]{border-color:Highlight}}
 .wf-sentinel{position:absolute;top:0;left:0;width:1px;height:50vh;pointer-events:none;visibility:hidden}
+::cue{background:rgba(0,0,0,.72);color:#fff;font-family:inherit;font-size:.95em;line-height:1.35}
