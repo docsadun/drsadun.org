@@ -27,15 +27,14 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(trig&&trig.getAttribute('aria-expanded')==='true'){megaSet(false);trig.focus()}if(burger&&burger.getAttribute('aria-expanded')==='true'){drawerSet(false);burger.focus()}}});
 
   /* videos: con ahorro de datos, conexión lenta o menos movimiento se queda la foto */
-  var nc=navigator.connection,lite=!!(nc&&(nc.saveData||/2g|3g/.test(nc.effectiveType||'')));
+  var nc=navigator.connection,lite=!!(nc&&(nc.saveData||/2g/.test(nc.effectiveType||'')));
   var lv=document.querySelectorAll('video.lazy-v');
   function poster(v){if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute('data-poster')}}
   var lp=document.querySelectorAll('video[data-poster]');
   if('IntersectionObserver' in window){var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){poster(e.target);po.unobserve(e.target)}})},{rootMargin:'600px'});lp.forEach(function(v){po.observe(v)})}else{lp.forEach(poster)}
   function wake(v){poster(v);if(v.dataset.src){v.src=v.dataset.src;v.removeAttribute('data-src');if(red){v.controls=true}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
   function startVideos(){if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){wake(e.target);vo.unobserve(e.target)}})},{rootMargin:'200px'});lv.forEach(function(v){if(!skip(v))vo.observe(v)})}else{lv.forEach(function(v){if(!skip(v))wake(v)})}}
-  /* en el teléfono el video de portada no se descarga solo: queda la foto y el botón para reproducirlo */
-  function skip(v){return !!v.closest('.hero-frame')&&window.matchMedia('(max-width:900px)').matches}
+  function skip(v){return false}
   /* los videos empiezan a cargar cuando la página ya se mostró; la imagen fija los cubre mientras tanto */
   if(lite||red){}else if(document.readyState==='complete'){setTimeout(startVideos,300)}else{window.addEventListener('load',function(){setTimeout(startVideos,300)})}
   var NS='http://www.w3.org/2000/svg',PAUSE='M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',PLAY='M8 5.5v13l11-6.5z';
