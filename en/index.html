@@ -102,7 +102,7 @@
 <link rel="preload" href="../assets/hero-poster.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 901px)">
 <link rel="preload" href="../assets/fonts/sourceserif4-600-opsz.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jakarta-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/v3.css?v=20261214c">
+<link rel="stylesheet" href="../assets/v3.css?v=20261219a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -453,13 +453,14 @@
       <h3>Request an appointment</h3>
       <p>WhatsApp is the fastest way to request your appointment: we reply within 10 minutes. If you were just injured, call us.</p>
       <a class="btn btn-wa form-direct" href="https://wa.me/593980784857?text=Hello%20Dr.%20Sadun%2C%20I%20would%20like%20to%20request%20an%20appointment.%20(Writing%20from%20drsadun.org)" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Book on WhatsApp</a>
+      <div class="form-fields" hidden>
       <p class="form-or">If you prefer, leave your details here and WhatsApp will open with your message ready to send.</p>
       <fieldset class="for-who"><legend>Who is the appointment for?</legend><label for="f-para-me"><input type="radio" id="f-para-me" name="para" value="me" checked> For me</label><label for="f-para-fam"><input type="radio" id="f-para-fam" name="para" value="fam"> For a family member</label></fieldset>
       <label for="f-name">Full name</label>
-      <input id="f-name" name="nombre" type="text" required autocomplete="name">
+      <input id="f-name" type="text" required autocomplete="name">
       <p class="field-err" id="f-name-err" hidden></p>
       <label for="f-motivo">Reason for visit</label>
-      <select id="f-motivo" name="motivo" required>
+      <select id="f-motivo" required>
         <option value="" disabled selected>Choose an option</option>
         <option>Knee pain or injury</option>
         <option>Shoulder: fracture, dislocation, or muscle and ligament injury</option>
@@ -478,10 +479,11 @@
       </select>
       <p class="field-err" id="f-motivo-err" hidden></p>
       <label for="f-msg">Note to help schedule your appointment (optional)</label>
-      <textarea id="f-msg" name="comentario" rows="4" placeholder="When it started, how it happened..."></textarea>
+      <textarea id="f-msg" rows="4" placeholder="When it started, how it happened..."></textarea>
       <p class="note-p">Your name, the reason and the message are sent through WhatsApp and are not saved on this website. <a href="/en/privacy/">Privacy</a></p>
       <button class="btn btn-wa" type="submit"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Open in WhatsApp</button>
       <p class="sent" id="f-sent" role="status"></p>
+      </div>
     </form>
     </div>
   </div>
@@ -528,6 +530,6 @@
 
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged photo" closedby="any"><button type="button">Close</button></dialog>
 
-<script src="../assets/v3.js?v=20261214c" defer></script>
+<script src="../assets/v3.js?v=20261219a" defer></script>
 </body>
 </html>

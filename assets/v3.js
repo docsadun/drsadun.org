@@ -106,6 +106,8 @@
         st.appendChild(l);st.appendChild(document.createTextNode('.'));
       }
     });
+    /* los campos solo aparecen cuando este código está listo: sin él, nada se envía en la dirección de la página */
+    var ff=form.querySelector('.form-fields');if(ff)ff.hidden=false;
   }
 
   /* botones flotantes: aparecen cuando el botón principal sale de la pantalla; se ocultan en contacto y en el pie */
