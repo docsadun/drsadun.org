@@ -1,4 +1,17 @@
 (function(){
+  /* 404: GitHub Pages sirve un solo archivo; el idioma sigue la ruta o el enlace de cambio */
+  if(document.body.classList.contains('page-404')){
+    function nfLang(){
+      var en=location.hash==='#english'||(location.hash!=='#spanish'&&/^\/en(\/|$)/.test(location.pathname));
+      document.documentElement.lang=en?'en':'es';
+      document.body.classList.toggle('nf-show-en',en);
+      document.title=en?'Page not found | Dr. Alberto Sadun':'Página no encontrada | Dr. Alberto Sadun';
+      var skip=document.querySelector('.skip');
+      if(skip)skip.textContent=en?'Skip to content':'Saltar al contenido';
+    }
+    nfLang();
+    window.addEventListener('hashchange',nfLang);
+  }
   var EN=document.documentElement.lang==='en';
   var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),red=rmq.matches;
   /* si la persona activa "reducir movimiento" con la página abierta, los videos se detienen y muestran sus controles */
@@ -16,7 +29,26 @@
   /* cajón móvil */
   var burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
   var inertEls=document.querySelectorAll('main,.site-footer');
-  function drawerSet(o){if(!burger)return;inertEls.forEach(function(x){x.inert=!!o});burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?(EN?'Close menu':'Cerrar menú'):(EN?'Open menu':'Abrir menú'));drawer.classList.toggle('on',o)}
+  var skipLink=document.querySelector('.skip');
+  var headLock=document.querySelectorAll('.site-header a, .site-header .nav-trigger');
+  function drawerFocusables(){
+    var list=[burger];
+    drawer.querySelectorAll('a[href],button:not([disabled])').forEach(function(el){
+      if(el.closest('[hidden]'))return;
+      list.push(el);
+    });
+    return list;
+  }
+  function drawerSet(o){
+    if(!burger)return;
+    inertEls.forEach(function(x){x.inert=!!o});
+    if(skipLink)skipLink.inert=!!o;
+    headLock.forEach(function(x){x.inert=!!o});
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.setAttribute('aria-label',o?(EN?'Close menu':'Cerrar menú'):(EN?'Open menu':'Abrir menú'));
+    drawer.classList.toggle('on',o);
+    if(o){var first=drawer.querySelector('a[href],button:not([disabled])');if(first)first.focus()}
+  }
   if(burger){
     burger.addEventListener('click',function(){drawerSet(burger.getAttribute('aria-expanded')!=='true')});
     drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){drawerSet(false)})});
@@ -24,7 +56,15 @@
     if(dsb){dsb.addEventListener('click',function(){var o=dsb.getAttribute('aria-expanded')!=='true';dsb.setAttribute('aria-expanded',o?'true':'false');document.getElementById(dsb.getAttribute('aria-controls')).hidden=!o})}
     window.matchMedia('(min-width:1181px)').addEventListener('change',function(e){if(e.matches)drawerSet(false)});
   }
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(trig&&trig.getAttribute('aria-expanded')==='true'){megaSet(false);trig.focus()}if(burger&&burger.getAttribute('aria-expanded')==='true'){drawerSet(false);burger.focus()}}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){if(trig&&trig.getAttribute('aria-expanded')==='true'){megaSet(false);trig.focus()}if(burger&&burger.getAttribute('aria-expanded')==='true'){drawerSet(false);burger.focus()}}
+    if(e.key==='Tab'&&burger&&burger.getAttribute('aria-expanded')==='true'){
+      var list=drawerFocusables();if(!list.length)return;
+      var first=list[0],last=list[list.length-1],cur=document.activeElement;
+      if(e.shiftKey&&(cur===first||!drawer.contains(cur)&&cur!==burger)){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&(cur===last||!drawer.contains(cur)&&cur!==burger)){e.preventDefault();first.focus()}
+    }
+  });
 
   /* videos: con ahorro de datos, conexión lenta o menos movimiento se queda la foto */
   var nc=navigator.connection,lite=!!(nc&&(nc.saveData||/2g/.test(nc.effectiveType||'')));
@@ -115,7 +155,7 @@
   if(fl){
     var hide=document.querySelectorAll('#contacto,#contact,.site-footer'),inHide=new Set();
     var gate=document.querySelector('.hero .actions,.ph-actions'),gateIn=!!gate;
-    function upd(){var on=!gateIn&&inHide.size===0;fls.forEach(function(x){x.classList.toggle('show',on)})}
+    function upd(){var on=!gateIn&&inHide.size===0;fls.forEach(function(x){x.classList.toggle('show',on);if(on){x.removeAttribute('tabindex');x.removeAttribute('aria-hidden')}else{x.setAttribute('tabindex','-1');x.setAttribute('aria-hidden','true')}})}
     if(gate&&'IntersectionObserver' in window){new IntersectionObserver(function(es){gateIn=es[es.length-1].isIntersecting;upd()}).observe(gate)}else{gateIn=false}
     if('IntersectionObserver' in window){var ho=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)inHide.add(e.target);else inHide.delete(e.target)});upd()});hide.forEach(function(h){ho.observe(h)})}
     upd();
