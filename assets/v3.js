@@ -1,4 +1,82 @@
 (function(){
+  /* 404 de GitHub Pages: un solo archivo para todo el sitio; si la ruta rota está bajo /en/, se muestra en inglés */
+  if(document.body.classList.contains('page-404')&&/^\/en(\/|$)/.test(location.pathname)){
+    document.documentElement.lang='en';
+    document.title='Page not found | Dr. Alberto Sadun';
+    var md=document.querySelector('meta[name="description"]');
+    if(md)md.setAttribute('content','Page not found on the website of Dr. Alberto Sadun, Orthopedic Surgery at UEESCLINIC, Samborondón. Return to the home page.');
+    var skip=document.querySelector('.skip');if(skip)skip.textContent='Skip to content';
+    var h1=document.getElementById('nf-h1');if(h1)h1.textContent='Page not found';
+    var lead=document.getElementById('nf-lead');if(lead)lead.textContent='The address you opened does not exist or has changed. You can return home or message us on WhatsApp.';
+    var home=document.getElementById('nf-home');if(home){home.href='/en/';home.textContent='Go to the English home page'}
+    var wa=document.getElementById('nf-wa');if(wa){wa.href='https://wa.me/593980784857?text=Hello%20Dr.%20Sadun.%20(Writing%20from%20drsadun.org)';wa.lastChild.textContent='Message us on WhatsApp'}
+    var grid=document.getElementById('nf-grid'),enCard=document.getElementById('nf-en');
+    if(grid&&enCard)grid.insertBefore(enCard,grid.firstChild);
+    var brand=document.querySelector('.brand');if(brand)brand.href='/en/';
+    var sub=document.querySelector('.brand-t small');if(sub)sub.textContent='Orthopedic Surgery';
+    var nav=document.querySelector('.nav-main');if(nav)nav.setAttribute('aria-label','Main');
+    var trig0=document.querySelector('.nav-trigger');if(trig0){trig0.childNodes[0].textContent='Specialties'}
+    var knee=document.querySelector('.mega-knee');if(knee){knee.href='/en/knee-arthroscopy/';knee.querySelector('b').textContent='Knee';knee.querySelector('span').textContent='Pain, instability or locking from injuries to the anterior cruciate ligament, the menisci, the cartilage or the joint lining. Arthroscopy when it is needed, physical therapy when it is not.'}
+    var chips=document.querySelectorAll('.mega-chips a');
+    if(chips[0]){chips[0].href='/en/acl-tear/';chips[0].textContent='Anterior cruciate ligament tear'}
+    if(chips[1]){chips[1].href='/en/meniscus-tear/';chips[1].textContent='Meniscus tear'}
+    if(chips[2]){chips[2].href='/en/knee-arthroscopy/#synovitis';chips[2].textContent='Swollen knee: synovitis and plica'}
+    var guide=document.querySelector('.mega-guide');if(guide){guide.href='/en/before-and-after-surgery/';guide.querySelector('b').textContent='Before and after surgery';guide.querySelector('span span').textContent='How to prepare, the day of surgery and care at home.'}
+    var titles=document.querySelectorAll('.mega-title');if(titles[0])titles[0].textContent='Other areas';if(titles[1])titles[1].textContent='By type of problem';
+    var mapH={ '/hombro/':'/en/shoulder/','/codo/':'/en/elbow/','/mano-y-muneca/':'/en/hand-and-wrist/','/torax/':'/en/chest/','/dolor-de-espalda/':'/en/back-pain/','/cadera/':'/en/hip/','/tobillo-y-pie/':'/en/ankle-and-foot/','/fracturas/':'/en/fractures/','/lesiones-deportivas/':'/en/sports-injuries/','/artrosis/':'/en/osteoarthritis/','/osteoporosis/':'/en/osteoporosis/'};
+    var labH={'/hombro/':'Shoulder','/codo/':'Elbow','/mano-y-muneca/':'Hand and wrist','/torax/':'Chest and ribs','/dolor-de-espalda/':'Back','/cadera/':'Hip','/tobillo-y-pie/':'Ankle and foot','/fracturas/':'Fractures','/lesiones-deportivas/':'Sports injuries','/artrosis/':'Osteoarthritis','/osteoporosis/':'Osteoporosis'};
+    document.querySelectorAll('.mega-list a,.drawer-zones a').forEach(function(a){var h=a.getAttribute('href');if(mapH[h]){a.href=mapH[h];var b=a.querySelector('b');if(b)b.textContent=labH[h];else{var svg=a.querySelector('svg');a.textContent='';if(svg)a.appendChild(svg);a.appendChild(document.createTextNode(labH[h]))}}});
+    var dz=document.querySelectorAll('.drawer-zones a');
+    if(dz[0]){dz[0].href='/en/knee-arthroscopy/';var s0=dz[0].querySelector('svg');dz[0].textContent='';if(s0)dz[0].appendChild(s0);dz[0].appendChild(document.createTextNode('Knee'))}
+    var dlast=dz[dz.length-1];if(dlast){dlast.href='/en/before-and-after-surgery/';var sl=dlast.querySelector('svg');dlast.textContent='';if(sl)dlast.appendChild(sl);dlast.appendChild(document.createTextNode('Before and after surgery'))}
+    var dzh=document.querySelectorAll('.dz-h');if(dzh[0])dzh[0].textContent='By body area';if(dzh[1])dzh[1].textContent='By type of problem';
+    var dsb0=document.querySelector('.drawer-spec-btn');if(dsb0)dsb0.textContent='Specialties';
+    document.querySelectorAll('.nav-main>a,.drawer-list>li>a').forEach(function(a){
+      var t=a.textContent;
+      if(t==='Atención'){a.href='/en/#care';a.textContent='Care'}
+      else if(t==='Sobre mí'){a.href='/en/#about';a.textContent='About'}
+      else if(t==='Quirófano'){a.href='/en/#gallery';a.textContent='Operating room'}
+      else if(t==='Contacto'){a.href='/en/#contact';a.textContent='Contact'}
+    });
+    var langs=document.querySelector('.langs');
+    if(langs){langs.setAttribute('aria-label','Language');langs.innerHTML='<a href="/" hreflang="es" lang="es" title="Español">ES</a><span aria-current="true" lang="en" title="English">EN</span>'}
+    document.querySelectorAll('.head-call,.drawer-call,.call-float').forEach(function(a){a.setAttribute('aria-label','Call +593 98 078 4857')});
+    var hc=document.querySelector('.head-call span');if(hc)hc.textContent='Call';
+    var hcta=document.querySelector('.head-cta');if(hcta){hcta.href='https://wa.me/593980784857?text=Hello%20Dr.%20Sadun%2C%20I%20would%20like%20to%20request%20an%20appointment.%20(Writing%20from%20drsadun.org)';hcta.lastChild.textContent='Book an appointment'}
+    var burg=document.getElementById('burger');if(burg)burg.setAttribute('aria-label','Open menu');
+    var dr=document.getElementById('drawer');if(dr)dr.setAttribute('aria-label','Menu');
+    var dwa=document.querySelector('.drawer-cta .btn-wa');if(dwa){dwa.href='https://wa.me/593980784857?text=Hello%20Dr.%20Sadun%2C%20I%20would%20like%20to%20request%20an%20appointment.%20(Writing%20from%20drsadun.org)';dwa.lastChild.textContent='Book on WhatsApp'}
+    var dcall=document.querySelector('.drawer-call');if(dcall)dcall.lastChild.textContent='Call +593 98 078 4857';
+    var fb=document.querySelector('.foot-brand p');if(fb)fb.textContent='Orthopedic Surgery, Knee Arthroscopy';
+    document.querySelectorAll('.uees').forEach(function(img){img.alt='UEESCLINIC Teaching Hospital'});
+    var fa=document.querySelector('.foot-addr');if(fa)fa.textContent='Third floor, office 12. Samborondón, Ecuador.';
+    var fh=document.querySelector('.foot-hours');if(fh)fh.textContent='Office visits by appointment: Monday to Friday, 7:00 am to 6:00 pm';
+    var fwa=document.querySelector('.foot-act .btn-wa');if(fwa){fwa.href='https://wa.me/593980784857?text=Hello%20Dr.%20Sadun%2C%20I%20would%20like%20to%20request%20an%20appointment.%20(Writing%20from%20drsadun.org)';fwa.lastChild.textContent='Book an appointment'}
+    var fcall=document.querySelector('.foot-act .btn-call');if(fcall){fcall.setAttribute('aria-label','Call +593 98 078 4857');fcall.lastChild.textContent='Call'}
+    var fmap=document.querySelector('.foot-map');if(fmap)fmap.textContent='Directions';
+    var fhs=document.querySelectorAll('.foot-h');if(fhs[0])fhs[0].textContent='Patients';if(fhs[1])fhs[1].textContent='Social media';
+    var fl=document.querySelectorAll('.foot-links a');
+    if(fl[0])fl[0].textContent='Reviews on Google';
+    if(fl[1])fl[1].textContent='Leave a review';
+    if(fl[2]){fl[2].href='/en/insurance-and-reimbursement/';fl[2].textContent='Insurance and reimbursement'}
+    if(fl[3]){fl[3].href='/en/privacy/';fl[3].textContent='Privacy'}
+    if(fl[4]){fl[4].href='/';fl[4].hreflang='es';fl[4].lang='es';fl[4].textContent='Versión en español'}
+    var fn=document.querySelector('.foot-note');if(fn)fn.textContent='The information on this site is educational and does not replace a medical visit.';
+    var wf=document.querySelector('.wa-float');if(wf){wf.href='https://wa.me/593980784857?text=Hello%20Dr.%20Sadun%2C%20I%20would%20like%20to%20request%20an%20appointment.%20(Writing%20from%20drsadun.org)';wf.setAttribute('aria-label','Book on WhatsApp')}
+  }
+  /* páginas internas: en escritorio la barra lateral se ve a la izquierda; en pantallas de hasta 960 px el contenido va primero */
+  var docLayout=document.querySelector('.doc:not(.doc-solo)');
+  if(docLayout){
+    var docSide=docLayout.querySelector('.doc-side'), docMain=docLayout.querySelector('.doc-main');
+    var narrowDoc=window.matchMedia('(max-width:960px)');
+    function placeDoc(){
+      if(!docSide||!docMain)return;
+      if(narrowDoc.matches){if(docMain.nextElementSibling!==docSide)docLayout.insertBefore(docMain,docSide)}
+      else{if(docSide.nextElementSibling!==docMain)docLayout.insertBefore(docSide,docMain)}
+    }
+    placeDoc();
+    if(narrowDoc.addEventListener)narrowDoc.addEventListener('change',placeDoc);
+  }
   var EN=document.documentElement.lang==='en';
   var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),red=rmq.matches;
   /* si la persona activa "reducir movimiento" con la página abierta, los videos se detienen y muestran sus controles */
@@ -16,7 +94,26 @@
   /* cajón móvil */
   var burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
   var inertEls=document.querySelectorAll('main,.site-footer');
-  function drawerSet(o){if(!burger)return;inertEls.forEach(function(x){x.inert=!!o});burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?(EN?'Close menu':'Cerrar menú'):(EN?'Open menu':'Abrir menú'));drawer.classList.toggle('on',o)}
+  var skipLink=document.querySelector('.skip');
+  var headLock=document.querySelectorAll('.site-header a, .site-header .nav-trigger');
+  function drawerFocusables(){
+    var list=[burger];
+    drawer.querySelectorAll('a[href],button:not([disabled])').forEach(function(el){
+      if(el.closest('[hidden]'))return;
+      list.push(el);
+    });
+    return list;
+  }
+  function drawerSet(o){
+    if(!burger)return;
+    inertEls.forEach(function(x){x.inert=!!o});
+    if(skipLink)skipLink.inert=!!o;
+    headLock.forEach(function(x){x.inert=!!o});
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.setAttribute('aria-label',o?(EN?'Close menu':'Cerrar menú'):(EN?'Open menu':'Abrir menú'));
+    drawer.classList.toggle('on',o);
+    if(o){var first=drawer.querySelector('a[href],button:not([disabled])');if(first)first.focus()}
+  }
   if(burger){
     burger.addEventListener('click',function(){drawerSet(burger.getAttribute('aria-expanded')!=='true')});
     drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){drawerSet(false)})});
@@ -24,7 +121,15 @@
     if(dsb){dsb.addEventListener('click',function(){var o=dsb.getAttribute('aria-expanded')!=='true';dsb.setAttribute('aria-expanded',o?'true':'false');document.getElementById(dsb.getAttribute('aria-controls')).hidden=!o})}
     window.matchMedia('(min-width:1181px)').addEventListener('change',function(e){if(e.matches)drawerSet(false)});
   }
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(trig&&trig.getAttribute('aria-expanded')==='true'){megaSet(false);trig.focus()}if(burger&&burger.getAttribute('aria-expanded')==='true'){drawerSet(false);burger.focus()}}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){if(trig&&trig.getAttribute('aria-expanded')==='true'){megaSet(false);trig.focus()}if(burger&&burger.getAttribute('aria-expanded')==='true'){drawerSet(false);burger.focus()}}
+    if(e.key==='Tab'&&burger&&burger.getAttribute('aria-expanded')==='true'){
+      var list=drawerFocusables();if(!list.length)return;
+      var first=list[0],last=list[list.length-1],cur=document.activeElement;
+      if(e.shiftKey&&(cur===first||!drawer.contains(cur)&&cur!==burger)){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&(cur===last||!drawer.contains(cur)&&cur!==burger)){e.preventDefault();first.focus()}
+    }
+  });
 
   /* videos: con ahorro de datos, conexión lenta o menos movimiento se queda la foto */
   var nc=navigator.connection,lite=!!(nc&&(nc.saveData||/2g/.test(nc.effectiveType||'')));
@@ -115,7 +220,7 @@
   if(fl){
     var hide=document.querySelectorAll('#contacto,#contact,.site-footer'),inHide=new Set();
     var gate=document.querySelector('.hero .actions,.ph-actions'),gateIn=!!gate;
-    function upd(){var on=!gateIn&&inHide.size===0;fls.forEach(function(x){x.classList.toggle('show',on)})}
+    function upd(){var on=!gateIn&&inHide.size===0;fls.forEach(function(x){x.classList.toggle('show',on);if(on){x.removeAttribute('tabindex');x.removeAttribute('aria-hidden')}else{x.setAttribute('tabindex','-1');x.setAttribute('aria-hidden','true')}})}
     if(gate&&'IntersectionObserver' in window){new IntersectionObserver(function(es){gateIn=es[es.length-1].isIntersecting;upd()}).observe(gate)}else{gateIn=false}
     if('IntersectionObserver' in window){var ho=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)inHide.add(e.target);else inHide.delete(e.target)});upd()});hide.forEach(function(h){ho.observe(h)})}
     upd();
