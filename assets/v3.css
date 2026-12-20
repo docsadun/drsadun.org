@@ -470,7 +470,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .updated{margin-top:12px;font-size:.9063rem;color:var(--muted)}
 @media (max-width:720px){.ph-in{grid-template-columns:1fr}.ph-art{display:none}}
 
-.doc{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start;padding-top:clamp(40px,6vw,64px);padding-bottom:clamp(64px,8vw,104px)}
+.doc{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start;padding-top:clamp(40px,6vw,64px);padding-bottom:clamp(64px,8vw,104px);reading-flow:grid-columns}
 .doc-main{grid-column:2;grid-row:1}
 .doc-side{grid-column:1;grid-row:1;position:sticky;top:calc(var(--head-h) + 20px);display:grid;gap:14px}
 .toc-card{padding:18px 14px;border:1px solid var(--border-2);border-radius:var(--r-lg);background:var(--surface)}
@@ -529,15 +529,19 @@ html:has(.lightbox[open]){overflow:hidden}
 .doc-solo{grid-template-columns:minmax(0,1fr)}
 .doc-solo .doc-main{grid-column:auto;grid-row:auto;max-width:920px}
 .page-404 .page-hero h1{max-width:18ch}
-.nf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.nf-card{padding:22px 22px 24px;border:1px solid var(--border-2);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-sm)}
-.nf-card h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;color:var(--fg)}
-.nf-card p{margin-top:12px;font-size:1.0625rem;line-height:1.7;color:var(--text-2)}
-.nf-card p a:not(.btn){color:var(--accent-d);font-weight:600}
-.nf-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.nf-more{margin-top:20px!important;font-size:.9375rem!important;font-weight:600;color:var(--muted)!important}
-.nf-card .also{margin-top:10px}
-@media (max-width:760px){.nf-grid{grid-template-columns:1fr}}
+.page-404 .nf-en{display:none}
+.page-404.nf-show-en .nf-es{display:none}
+.page-404.nf-show-en .nf-en{display:block}
+.page-404:has(#english:target) .nf-es{display:none}
+.page-404:has(#english:target) .nf-en{display:block}
+.page-404:has(#spanish:target) .nf-en{display:none}
+.page-404:has(#spanish:target) .nf-es{display:block}
+.nf-body{padding:8px 0 56px}
+.nf-links{list-style:none;margin:0;padding:0;max-width:34em;border-top:1px solid var(--border-2)}
+.nf-links a{display:flex;align-items:center;min-height:48px;padding:0 2px;border-bottom:1px solid var(--border-2);color:var(--fg);font-weight:600;text-decoration:none}
+.nf-links a:hover{color:var(--accent-d)}
+.nf-switch{margin:18px 0 0}
+.nf-switch a{font-weight:600;color:var(--muted)}
 
 @media (prefers-color-scheme:dark){
   :root{
