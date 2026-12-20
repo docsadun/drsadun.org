@@ -1,18 +1,6 @@
 (function(){
-  /* 404: GitHub Pages sirve un solo archivo; el idioma sigue la ruta o el enlace de cambio */
-  if(document.body.classList.contains('page-404')){
-    function nfLang(){
-      var en=location.hash==='#english'||(location.hash!=='#spanish'&&/^\/en(\/|$)/.test(location.pathname));
-      document.documentElement.lang=en?'en':'es';
-      document.body.classList.toggle('nf-show-en',en);
-      document.title=en?'Page not found | Dr. Alberto Sadun':'Página no encontrada | Dr. Alberto Sadun';
-      var skip=document.querySelector('.skip');
-      if(skip)skip.textContent=en?'Skip to content':'Saltar al contenido';
-    }
-    nfLang();
-    window.addEventListener('hashchange',nfLang);
-  }
-  var EN=document.documentElement.lang==='en';
+  function EN(){return document.documentElement.lang==='en'}
+
   var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),red=rmq.matches;
   /* si la persona activa "reducir movimiento" con la página abierta, los videos se detienen y muestran sus controles */
   if(rmq.addEventListener)rmq.addEventListener('change',function(e){red=e.matches;if(red)document.querySelectorAll('video.lazy-v').forEach(function(v){v.pause();v.controls=true})});
@@ -45,7 +33,7 @@
     if(skipLink)skipLink.inert=!!o;
     headLock.forEach(function(x){x.inert=!!o});
     burger.setAttribute('aria-expanded',o?'true':'false');
-    burger.setAttribute('aria-label',o?(EN?'Close menu':'Cerrar menú'):(EN?'Open menu':'Abrir menú'));
+    burger.setAttribute('aria-label',o?(EN()?'Close menu':'Cerrar menú'):(EN()?'Open menu':'Abrir menú'));
     drawer.classList.toggle('on',o);
     if(o){var first=drawer.querySelector('a[href],button:not([disabled])');if(first)first.focus()}
   }
@@ -81,7 +69,7 @@
   function ico(d){var g=document.createElementNS(NS,'svg');g.setAttribute('viewBox','0 0 24 24');g.setAttribute('aria-hidden','true');var q=document.createElementNS(NS,'path');q.setAttribute('fill','currentColor');q.setAttribute('d',d);g.appendChild(q);return g}
   lv.forEach(function(v){
     var b=document.createElement('button');b.type='button';b.className='vid-btn';
-    function sync(){var on=!v.paused;b.replaceChildren(ico(on?PAUSE:PLAY));b.setAttribute('aria-label',on?(EN?'Pause video':'Pausar video'):(EN?'Play video':'Reproducir video'))}
+    function sync(){var on=!v.paused;b.replaceChildren(ico(on?PAUSE:PLAY));b.setAttribute('aria-label',on?(EN()?'Pause video':'Pausar video'):(EN()?'Play video':'Reproducir video'))}
     b.addEventListener('click',function(e){e.stopPropagation();if(v.dataset.src)wake(v);if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}});
     v.addEventListener('play',sync);v.addEventListener('pause',sync);
     v.parentNode.appendChild(b);sync();
@@ -111,7 +99,7 @@
     var lbi=document.createElement('img'),last=null;lbi.alt='';lb.appendChild(lbi);
     document.querySelectorAll('.shot img').forEach(function(img){
       var f=img.closest('figure'),cap=f.querySelector('figcaption'),txt=cap?cap.textContent:img.alt;
-      var o=document.createElement('button');o.type='button';o.className='shot-open';o.setAttribute('aria-label',(EN?'Enlarge photo: ':'Ampliar foto: ')+txt);f.appendChild(o);
+      var o=document.createElement('button');o.type='button';o.className='shot-open';o.setAttribute('aria-label',(EN()?'Enlarge photo: ':'Ampliar foto: ')+txt);f.appendChild(o);
       o.addEventListener('click',function(){last=o;var so=f.querySelector('source'),big=so?so.getAttribute('srcset').split(',').pop().trim().split(' ')[0]:'';lbi.src=big||img.currentSrc||img.src;lbi.alt=txt;lbi.width=img.naturalWidth||+img.getAttribute('width');lbi.height=img.naturalHeight||+img.getAttribute('height');if(typeof lb.showModal==='function'){if(!lb.open)lb.showModal()}else{lb.setAttribute('open','')}lb.querySelector('button').focus()});
     });
     function close(){if(typeof lb.close==='function'){if(lb.open)lb.close()}else{lb.removeAttribute('open');if(last)last.focus()}}
@@ -121,7 +109,7 @@
   /* formulario de cita: arma el mensaje de WhatsApp, no guarda nada */
   var form=document.getElementById('form');
   if(form){
-    var MSG={'f-name':EN?'Please write your full name.':'Escriba su nombre completo.','f-motivo':EN?'Please choose the reason for your visit.':'Elija el motivo de consulta.'};
+    var MSG={'f-name':EN()?'Please write your full name.':'Escriba su nombre completo.','f-motivo':EN()?'Please choose the reason for your visit.':'Elija el motivo de consulta.'};
     function err(el,msg){var p=document.getElementById(el.id+'-err');el.setAttribute('aria-invalid',msg?'true':'false');if(msg){el.setAttribute('aria-describedby',el.id+'-err')}else{el.removeAttribute('aria-describedby')}if(p){p.textContent=msg||'';p.hidden=!msg}}
     Object.keys(MSG).forEach(function(id){var el=document.getElementById(id);if(!el)return;
       el.setAttribute('aria-invalid','false');
@@ -133,7 +121,7 @@
       if(bad){bad.focus();return}
       var n=document.getElementById('f-name').value.trim(),m=document.getElementById('f-motivo').value,t=document.getElementById('f-msg').value.trim();
       var pf=form.querySelector('input[name=para]:checked'),fam=pf&&pf.value==='fam';
-      var txt=EN
+      var txt=EN()
         ? 'Hello Dr. Sadun, my name is '+n+(fam?', writing for a family member':'')+'. I would like to request an appointment. Reason: '+m+'.'+(t?' '+t:'')+' (Writing from drsadun.org)'
         : 'Hola Dr. Sadun, soy '+n+(fam?' y escribo por un familiar':'')+'. Quisiera solicitar una cita. Motivo: '+m+'.'+(t?' '+t:'')+' (Escribo desde drsadun.org)';
       var url='https://wa.me/593980784857?text='+encodeURIComponent(txt);
@@ -141,8 +129,8 @@
       var st=document.getElementById('f-sent');
       if(st){
         st.textContent='';
-        var l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.textContent=EN?'write to us at +593 98 078 4857':'escríbanos al +593 98 078 4857';
-        st.appendChild(document.createTextNode(EN?'WhatsApp opened with your message ready to send. If it did not open, ':'Se abrió WhatsApp con su mensaje listo para enviar. Si no se abrió, '));
+        var l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.textContent=EN()?'write to us at +593 98 078 4857':'escríbanos al +593 98 078 4857';
+        st.appendChild(document.createTextNode(EN()?'WhatsApp opened with your message ready to send. If it did not open, ':'Se abrió WhatsApp con su mensaje listo para enviar. Si no se abrió, '));
         st.appendChild(l);st.appendChild(document.createTextNode('.'));
       }
     });
@@ -185,7 +173,7 @@
     if(cv&&!cv.open){cv.open=true;if(t!==cv)t.scrollIntoView()}
   }
   openCv();window.addEventListener('hashchange',openCv);
-  try{localStorage.setItem('lang',EN?'en':'es')}catch(e){}
+  try{localStorage.setItem('lang',EN()?'en':'es')}catch(e){}
   var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
 /* menú: marca la sección que se está leyendo */
