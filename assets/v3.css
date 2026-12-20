@@ -530,18 +530,18 @@ html:has(.lightbox[open]){overflow:hidden}
 .doc-solo .doc-main{grid-column:auto;grid-row:auto;max-width:920px}
 .page-404 .page-hero h1{max-width:18ch}
 .page-404 .nf-en{display:none}
-.page-404.nf-show-en .nf-es{display:none}
-.page-404.nf-show-en .nf-en{display:block}
+.page-404.nf-show-en .nf-es,html.nf-show-en .page-404 .nf-es{display:none}
+.page-404.nf-show-en .nf-en,html.nf-show-en .page-404 .nf-en{display:block}
 .page-404:has(#english:target) .nf-es{display:none}
 .page-404:has(#english:target) .nf-en{display:block}
-.page-404:has(#spanish:target) .nf-en{display:none}
-.page-404:has(#spanish:target) .nf-es{display:block}
+.page-404:has(#spanish:target) .nf-en,html.nf-show-en .page-404:has(#spanish:target) .nf-en{display:none}
+.page-404:has(#spanish:target) .nf-es,html.nf-show-en .page-404:has(#spanish:target) .nf-es{display:block}
 .nf-body{padding:8px 0 56px}
 .nf-links{list-style:none;margin:0;padding:0;max-width:34em;border-top:1px solid var(--border-2)}
 .nf-links a{display:flex;align-items:center;min-height:48px;padding:0 2px;border-bottom:1px solid var(--border-2);color:var(--fg);font-weight:600;text-decoration:none}
 .nf-links a:hover{color:var(--accent-d)}
 .nf-switch{margin:18px 0 0}
-.nf-switch a{font-weight:600;color:var(--muted)}
+.nf-switch a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:11px 0;margin:-11px 0;font-weight:600;color:var(--muted)}
 
 @media (prefers-color-scheme:dark){
   :root{
