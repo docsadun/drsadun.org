@@ -670,3 +670,12 @@ li::marker{color:var(--accent)}
 @media (forced-colors:active){.tabs button{border:2px solid transparent}.tabs button[aria-selected="true"]{border-color:Highlight}}
 .wf-sentinel{position:absolute;top:0;left:0;width:1px;height:50vh;pointer-events:none;visibility:hidden}
 ::cue{background:rgba(0,0,0,.72);color:#fff;font-family:inherit;font-size:.95em;line-height:1.35}
+/* DrSadun SEO: páginas de la herramienta privada, fuera del sitio médico */
+.seo-nav{margin-top:24px!important}
+.seo-nav a[aria-current="page"]{border-color:var(--accent);background:var(--tint);color:var(--accent-d)}
+.seo-foot p{margin:0 0 8px}
+.seo-foot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.seo-foot-links{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;padding:0}
+.seo-foot-links a[aria-current="page"]{text-decoration:none;font-weight:600}
+.seo-home .doc-main{grid-column:1/-1}
+.seo-foot-links a{display:inline-flex;align-items:center;min-height:44px}
