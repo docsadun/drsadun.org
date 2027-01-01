@@ -70,7 +70,7 @@
   lv.forEach(function(v){
     var b=document.createElement('button');b.type='button';b.className='vid-btn';
     function sync(){var on=!v.paused;b.replaceChildren(ico(on?PAUSE:PLAY));b.setAttribute('aria-label',on?(EN()?'Pause video':'Pausar video'):(EN()?'Play video':'Reproducir video'))}
-    b.addEventListener('click',function(e){e.stopPropagation();if(v.dataset.src)wake(v);if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}});
+    b.addEventListener('click',function(e){e.stopPropagation();if(v.dataset.src){wake(v);if(!red)return}if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}});
     v.addEventListener('play',sync);v.addEventListener('pause',sync);
     v.parentNode.appendChild(b);sync();
   });
@@ -104,38 +104,6 @@
     });
     function close(){if(typeof lb.close==='function'){if(lb.open)lb.close()}else{lb.removeAttribute('open');if(last)last.focus()}}
     lb.addEventListener('click',close);
-  }
-
-  /* formulario de cita: arma el mensaje de WhatsApp, no guarda nada */
-  var form=document.getElementById('form');
-  if(form){
-    var MSG={'f-name':EN()?'Please write your full name.':'Escriba su nombre completo.','f-motivo':EN()?'Please choose the reason for your visit.':'Elija el motivo de consulta.'};
-    function err(el,msg){var p=document.getElementById(el.id+'-err');el.setAttribute('aria-invalid',msg?'true':'false');if(msg){el.setAttribute('aria-describedby',el.id+'-err')}else{el.removeAttribute('aria-describedby')}if(p){p.textContent=msg||'';p.hidden=!msg}}
-    Object.keys(MSG).forEach(function(id){var el=document.getElementById(id);if(!el)return;
-      el.setAttribute('aria-invalid','false');
-      ['input','change'].forEach(function(ev){el.addEventListener(ev,function(){if(el.checkValidity())err(el,'')})});
-    });
-    form.addEventListener('submit',function(e){
-      e.preventDefault();
-      var bad=null;Object.keys(MSG).forEach(function(id){var el=document.getElementById(id);if(el&&!el.checkValidity()){err(el,MSG[id]);bad=bad||el}});
-      if(bad){bad.focus();return}
-      var n=document.getElementById('f-name').value.trim(),m=document.getElementById('f-motivo').value,t=document.getElementById('f-msg').value.trim();
-      var pf=form.querySelector('input[name=para]:checked'),fam=pf&&pf.value==='fam';
-      var txt=EN()
-        ? 'Hello Dr. Sadun, my name is '+n+(fam?', writing for a family member':'')+'. I would like to request an appointment. Reason: '+m+'.'+(t?' '+t:'')+' (Writing from drsadun.org)'
-        : 'Hola Dr. Sadun, soy '+n+(fam?' y escribo por un familiar':'')+'. Quisiera solicitar una cita. Motivo: '+m+'.'+(t?' '+t:'')+' (Escribo desde drsadun.org)';
-      var url='https://wa.me/593980784857?text='+encodeURIComponent(txt);
-      var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-      var st=document.getElementById('f-sent');
-      if(st){
-        st.textContent='';
-        var l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.textContent=EN()?'write to us at +593 98 078 4857':'escríbanos al +593 98 078 4857';
-        st.appendChild(document.createTextNode(EN()?'WhatsApp opened with your message ready to send. If it did not open, ':'Se abrió WhatsApp con su mensaje listo para enviar. Si no se abrió, '));
-        st.appendChild(l);st.appendChild(document.createTextNode('.'));
-      }
-    });
-    /* los campos solo aparecen cuando este código está listo: sin él, nada se envía en la dirección de la página */
-    var ff=form.querySelector('.form-fields');if(ff)ff.hidden=false;
   }
 
   /* botones flotantes: aparecen cuando el botón principal sale de la pantalla; se ocultan en contacto y en el pie */
@@ -173,7 +141,6 @@
     if(cv&&!cv.open){cv.open=true;if(t!==cv)t.scrollIntoView()}
   }
   openCv();window.addEventListener('hashchange',openCv);
-  try{localStorage.setItem('lang',EN()?'en':'es')}catch(e){}
   var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
 /* menú: marca la sección que se está leyendo */

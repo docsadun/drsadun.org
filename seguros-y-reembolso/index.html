@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VwiitVXvdXVm2tFZG5xFllYuszlZB3F6ENpkrX1MgtI='; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8pnac7C5O+MIYZVaIwa2P4tVXB0FbzoySFBUlbgMzeg='; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <title>Reembolso médico y seguro de salud | Dr. Sadun</title>
 <meta name="description" content="Reembolso médico con seguro de salud: el Dr. Sadun no trabaja con aseguradoras, pero llena los formularios y prepara informes para su reembolso.">
 <link rel="canonical" href="https://drsadun.org/seguros-y-reembolso/">
@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#0A1328" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/v3.css?v=20261220c">
+<link rel="stylesheet" href="../assets/v3.css?v=20270101a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,11 +40,11 @@
       "@id": "https://drsadun.org/seguros-y-reembolso/#webpage",
       "url": "https://drsadun.org/seguros-y-reembolso/",
       "name": "Reembolso médico y seguro de salud | Dr. Sadun",
-      "headline": "Seguros y reembolso",
+      "headline": "Reembolso médico con su seguro de salud",
       "description": "Reembolso médico con seguro de salud: el Dr. Sadun no trabaja con aseguradoras, pero llena los formularios y prepara informes para su reembolso.",
       "inLanguage": "es",
       "about": {
-        "@type": "Physician",
+        "@type": "IndividualPhysician",
         "@id": "https://drsadun.org/#physician",
         "name": "Dr. Alberto Sadun Rodríguez",
         "url": "https://drsadun.org/"
@@ -54,6 +54,12 @@
       },
       "mainEntity": {
         "@id": "https://drsadun.org/seguros-y-reembolso/#faq"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://drsadun.org/#person",
+        "name": "Dr. Alberto Sadun Rodríguez",
+        "url": "https://drsadun.org/"
       }
     },
     {
@@ -74,6 +80,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No trabajo directamente con aseguradoras. Usted paga la consulta y luego solicita el reembolso a su seguro, con los formularios que le llenamos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué documentos necesito para el reembolso médico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La factura de la consulta y el formulario médico llenado. Cada aseguradora fija sus requisitos: si la suya pide además un informe médico, se lo preparamos."
           }
         },
         {
@@ -181,7 +195,7 @@
         <li><span aria-current="page">Seguros y reembolso</span></li>
       </ol>
     </nav>
-      <h1>Seguros y reembolso</h1>
+      <h1>Reembolso médico con su seguro de salud</h1>
       
       <p class="ph-lead">No trabajo con aseguradoras: la consulta se paga directamente. Si usted tiene seguro de salud, le llenamos los formularios y le preparamos los informes médicos que su aseguradora pide para el reembolso.</p>
       <div class="ph-actions"><a class="btn btn-wa" href="https://wa.me/593980784857?text=Hola%20Dr.%20Sadun%2C%20quisiera%20solicitar%20una%20cita.%20(Escribo%20desde%20drsadun.org)" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Solicitar cita por WhatsApp</a></div>
@@ -228,6 +242,10 @@
       <details open>
         <summary>¿Trabaja con mi seguro?</summary>
         <p>No trabajo directamente con aseguradoras. Usted paga la consulta y luego solicita el reembolso a su seguro, con los formularios que le llenamos.</p>
+      </details>
+      <details>
+        <summary>¿Qué documentos necesito para el reembolso médico?</summary>
+        <p>La factura de la consulta y el formulario médico llenado. Cada aseguradora fija sus requisitos: si la suya pide además un informe médico, se lo preparamos.</p>
       </details>
       <details>
         <summary>¿Cuánto me reembolsa el seguro?</summary>
@@ -287,6 +305,6 @@
   <a class="wa-float" href="https://wa.me/593980784857?text=Hola%20Dr.%20Sadun%2C%20quisiera%20solicitar%20una%20cita.%20(Escribo%20desde%20drsadun.org)" target="_blank" rel="noopener" aria-label="Solicitar cita por WhatsApp"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
 </footer>
 
-<script src="../assets/v3.js?v=20261220c" defer></script>
+<script src="../assets/v3.js?v=20270101a" defer></script>
 </body>
 </html>

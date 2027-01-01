@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-X3kjephzTKMaQ2zYpTSDokPbuDyLcK/l5rWf+c4vRiw='; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://www.google.com; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dYJXeGYIP6yBg3EU96fl56sRHPhYYBx5meWSKdKPnkY='; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://www.google.com; worker-src 'none'; upgrade-insecure-requests">
 <title>Orthopedic Surgeon in Samborondón and Guayaquil | Dr. Sadun</title>
 <meta name="description" content="Orthopedic surgeon in Samborondón and Guayaquil: Dr. Alberto Sadun, Head of Orthopedics at UEESCLINIC. Knee arthroscopy, fractures, hip and sports injuries.">
 <meta name="google-site-verification" content="WNUcHA0uf7JanJKuZ6T_eiTKeMT0MrZZOUh8kiWi_NQ" />
@@ -31,72 +31,114 @@
 <meta name="theme-color" content="#0A1328" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/v3.css?v=20261220c">
+<link rel="stylesheet" href="../assets/v3.css?v=20270101a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Physician",
-  "@id": "https://drsadun.org/#physician",
-  "name": "Dr. Alberto Sadun Rodríguez",
-  "jobTitle": "Head of the Department of Orthopedics, UEESCLINIC",
-  "medicalSpecialty": "https://schema.org/Musculoskeletal",
-  "description": "Orthopedic surgeon in Samborondón and Guayaquil. Knee arthroscopy.",
-  "url": "https://drsadun.org/en/",
-  "telephone": "+593980784857",
-  "image": "https://drsadun.org/assets/retrato.webp",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "UEESCLINIC, Avenida Diana Quintana #100 and Calle Verona, kilometer 2.5 on the road to Samborondón, third floor, office 12",
-    "addressLocality": "Samborondón",
-    "addressRegion": "Guayas",
-    "addressCountry": "EC"
-  },
-  "areaServed": [
+  "@graph": [
     {
-      "@type": "City",
-      "name": "Samborondón"
+      "@type": "IndividualPhysician",
+      "@id": "https://drsadun.org/#physician",
+      "name": "Dr. Alberto Sadun Rodríguez",
+      "medicalSpecialty": "https://schema.org/Musculoskeletal",
+      "description": "Orthopedic surgeon in Samborondón and Guayaquil. Knee arthroscopy.",
+      "url": "https://drsadun.org/en/",
+      "telephone": "+593980784857",
+      "image": "https://drsadun.org/assets/retrato.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "UEESCLINIC, Avenida Diana Quintana #100 and Calle Verona, kilometer 2.5 on the road to Samborondón, third floor, office 12",
+        "addressLocality": "Samborondón",
+        "addressRegion": "Guayas",
+        "addressCountry": "EC"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Samborondón"
+        },
+        {
+          "@type": "City",
+          "name": "Guayaquil"
+        }
+      ],
+      "hospitalAffiliation": {
+        "@type": "Hospital",
+        "name": "UEESCLINIC Hospital Docente",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avenida Diana Quintana #100 and Calle Verona, kilometer 2.5 on the road to Samborondón",
+          "addressLocality": "Samborondón",
+          "addressRegion": "Guayas",
+          "addressCountry": "EC"
+        }
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -2.1321946,
+        "longitude": -79.8662842
+      },
+      "openingHours": "Mo-Fr 07:00-18:00",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=UEESCLINIC%2C%20Samborond%C3%B3n&query_place_id=ChIJ6UVz4BVtLZARSeu_DX86Rdg",
+      "sameAs": [
+        "https://maps.google.com/?cid=14033466174226242022"
+      ],
+      "practicesAt": {
+        "@type": "MedicalClinic",
+        "name": "UEESCLINIC",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avenida Diana Quintana #100 and Calle Verona, kilometer 2.5 on the road to Samborondón",
+          "addressLocality": "Samborondón",
+          "addressRegion": "Guayas",
+          "addressCountry": "EC"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -2.1321946,
+          "longitude": -79.8662842
+        }
+      },
+      "employee": {
+        "@id": "https://drsadun.org/#person"
+      }
     },
     {
-      "@type": "City",
-      "name": "Guayaquil"
+      "@type": "Person",
+      "@id": "https://drsadun.org/#person",
+      "name": "Dr. Alberto Sadun Rodríguez",
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Head of the Department of Orthopedics, UEESCLINIC",
+      "image": "https://drsadun.org/assets/retrato.webp",
+      "url": "https://drsadun.org/en/",
+      "knowsLanguage": [
+        "es",
+        "en"
+      ],
+      "worksFor": [
+        {
+          "@id": "https://drsadun.org/#physician"
+        },
+        {
+          "@type": "Hospital",
+          "name": "UEESCLINIC Hospital Docente",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Avenida Diana Quintana #100 and Calle Verona, kilometer 2.5 on the road to Samborondón",
+            "addressLocality": "Samborondón",
+            "addressRegion": "Guayas",
+            "addressCountry": "EC"
+          }
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/dr_sadun",
+        "https://x.com/Dr_Sadun",
+        "https://www.facebook.com/DocSadun",
+        "https://www.linkedin.com/in/alberto-sadun-75492a282"
+      ]
     }
-  ],
-  "worksFor": {
-    "@type": "MedicalClinic",
-    "name": "UEESCLINIC",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Avenida Diana Quintana #100 and Calle Verona, kilometer 2.5 on the road to Samborondón",
-      "addressLocality": "Samborondón",
-      "addressRegion": "Guayas",
-      "addressCountry": "EC"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": -2.1321946,
-      "longitude": -79.8662842
-    }
-  },
-  "hospitalAffiliation": {
-    "@type": "Hospital",
-    "name": "UEESCLINIC Hospital Docente",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Avenida Diana Quintana #100 and Calle Verona, kilometer 2.5 on the road to Samborondón",
-      "addressLocality": "Samborondón",
-      "addressRegion": "Guayas",
-      "addressCountry": "EC"
-    }
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -2.1321946,
-    "longitude": -79.8662842
-  },
-  "openingHours": "Mo-Fr 07:00-18:00",
-  "knowsLanguage": ["es", "en"],
-  "hasMap": "https://www.google.com/maps/search/?api=1&query=UEESCLINIC%2C%20Samborond%C3%B3n&query_place_id=ChIJ6UVz4BVtLZARSeu_DX86Rdg",
-  "sameAs": ["https://maps.google.com/?cid=14033466174226242022", "https://www.instagram.com/dr_sadun", "https://x.com/Dr_Sadun", "https://www.facebook.com/DocSadun", "https://www.linkedin.com/in/alberto-sadun-75492a282"]
+  ]
 }
 </script>
 <link rel="preload" href="../assets/hero-poster-m.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 900px)">
@@ -449,42 +491,12 @@
         <iframe title="Map to office 12 at UEESCLINIC" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2400!2d-79.8662842!3d-2.1321946!2m3!1f0!2f0!3f0!3m2!1i800!2i500!4f13.1!3m3!1m2!1s0x902d6d15e07345e9%3A0xd8453a7f0dbfeb49!2sUEESCLINIC!5e0!3m2!1sen!2sec!4v1734300000000!5m2!1sen!2sec" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       </div>
-      <form class="form" id="form" novalidate>
+      <div class="form" id="form">
       <h3>Request an appointment</h3>
-      <p>WhatsApp is the fastest way to request your appointment: we reply within 10 minutes. If you were just injured, call us.</p>
+      <p>WhatsApp is the fastest way to request your appointment: we reply within 10 minutes. If you were just injured, call us at <a class="nw" href="tel:+593980784857">+593 98 078 4857</a>.</p>
       <a class="btn btn-wa form-direct" href="https://wa.me/593980784857?text=Hello%20Dr.%20Sadun%2C%20I%20would%20like%20to%20request%20an%20appointment.%20(Writing%20from%20drsadun.org)" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Book on WhatsApp</a>
-      <div class="form-fields" hidden>
-      <p class="form-or">If you prefer, leave your details here and WhatsApp will open with your message ready to send.</p>
-      <fieldset class="for-who"><legend>Who is the appointment for?</legend><label for="f-para-me"><input type="radio" id="f-para-me" name="para" value="me" checked> For me</label><label for="f-para-fam"><input type="radio" id="f-para-fam" name="para" value="fam"> For a family member</label></fieldset>
-      <label for="f-name">Full name</label>
-      <input id="f-name" type="text" required autocomplete="name">
-      <p class="field-err" id="f-name-err" hidden></p>
-      <label for="f-motivo">Reason for visit</label>
-      <select id="f-motivo" required>
-        <option value="" disabled selected>Choose an option</option>
-        <option>Knee pain or injury</option>
-        <option>Shoulder: fracture, dislocation, or muscle and ligament injury</option>
-        <option>Elbow pain or injury</option>
-        <option>Hand or wrist pain or injury</option>
-        <option>Hip pain</option>
-        <option>Ankle or foot pain or injury</option>
-        <option>Chest or rib injury</option>
-        <option>Fracture or blow</option>
-        <option>Sports or muscle injury</option>
-        <option>Back pain</option>
-        <option>Osteoarthritis</option>
-        <option>Osteoporosis</option>
-        <option>Post-surgery follow-up</option>
-        <option>Other</option>
-      </select>
-      <p class="field-err" id="f-motivo-err" hidden></p>
-      <label for="f-msg">Note to help schedule your appointment (optional)</label>
-      <textarea id="f-msg" rows="4" placeholder="When it started, how it happened..."></textarea>
-      <p class="note-p">Your name, the reason and the message are sent through WhatsApp and are not saved on this website. <a href="/en/privacy/">Privacy</a></p>
-      <button class="btn btn-wa" type="submit"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Open in WhatsApp</button>
-      <p class="sent" id="f-sent" role="status"></p>
-      </div>
-    </form>
+      <p class="note-p">WhatsApp opens with a generic appointment request, without your name or the reason for your visit. You can add those details yourself in the chat if you wish. <a href="/en/privacy/">Privacy</a></p>
+    </div>
     </div>
   </div>
 </section>
@@ -530,6 +542,6 @@
 
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged photo" closedby="any"><button type="button">Close</button></dialog>
 
-<script src="../assets/v3.js?v=20261220c" defer></script>
+<script src="../assets/v3.js?v=20270101a" defer></script>
 </body>
 </html>
