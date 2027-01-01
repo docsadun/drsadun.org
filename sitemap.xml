@@ -228,4 +228,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://drsadun.org/tobillo-y-pie/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://drsadun.org/en/ankle-and-foot/"/>
   </url>
+  <url>
+    <loc>https://drsadun.org/sinovitis-y-plica-sinovial/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://drsadun.org/sinovitis-y-plica-sinovial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drsadun.org/en/synovitis-and-plica/"/>
+  </url>
+  <url>
+    <loc>https://drsadun.org/en/synovitis-and-plica/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://drsadun.org/sinovitis-y-plica-sinovial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drsadun.org/en/synovitis-and-plica/"/>
+  </url>
 </urlset>
