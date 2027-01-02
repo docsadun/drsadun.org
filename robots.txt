@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /DESIGN.md
 
 Sitemap: https://drsadun.org/sitemap.xml
